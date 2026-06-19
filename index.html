@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kadi Youssouf — Développeur Web · Alternance 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#050508;--s1:#0c0c12;--s2:#12121a;--card:#17171f;
+  --border:rgba(139,92,246,.14);
+  --accent:#8b5cf6;--accent2:#06b6d4;--accent3:#f472b6;
+  --green:#22c55e;--orange:#f97316;
+  --text:#f1f0ff;--muted:#7a7a9a;--soft:#b0b0cc;
+  --glow:0 0 40px rgba(139,92,246,.25);
+  --radius:12px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--text);font-family:'Syne',sans-serif;overflow-x:hidden;line-height:1.6;}
+::-webkit-scrollbar{width:3px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--accent);border-radius:2px;}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:200;padding:0 5vw;height:64px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(24px);background:rgba(5,5,8,.88);border-bottom:1px solid var(--border);transition:box-shadow .3s;}
+.nav-logo{font-family:'Space Mono',monospace;font-size:.88rem;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:.5rem;text-decoration:none;}
+.nav-logo .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:pulse-dot 2s ease infinite;flex-shrink:0;}
+@keyframes pulse-dot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.75)}}
+.nav-links{display:flex;gap:1.8rem;list-style:none;}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;transition:color .2s;padding:.2rem 0;border-bottom:1px solid transparent;}
+.nav-links a:hover{color:var(--text);border-bottom-color:var(--accent);}
+.nav-right{display:flex;align-items:center;gap:1rem;}
+.nav-badge{font-family:'Space Mono',monospace;font-size:.62rem;font-weight:700;background:linear-gradient(135deg,var(--green),var(--accent2));color:#000;padding:.35rem .9rem;border-radius:20px;letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;}
+.nav-github{display:flex;align-items:center;gap:.4rem;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--muted);text-decoration:none;border:1px solid var(--border);padding:.3rem .7rem;border-radius:6px;transition:all .2s;white-space:nowrap;}
+.nav-github:hover{color:var(--text);border-color:rgba(139,92,246,.4);}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:.3rem;}
+.burger span{display:block;width:22px;height:2px;background:var(--muted);border-radius:2px;transition:all .3s;}
+.burger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(5,5,8,.97);border-bottom:1px solid var(--border);padding:1.5rem 5vw;z-index:199;flex-direction:column;gap:.2rem;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none;padding:.8rem 0;border-bottom:1px solid var(--border);transition:color .2s;}
+.mobile-menu a:hover{color:var(--accent);}
+@media(max-width:900px){.nav-links{display:none;}}
+@media(max-width:768px){.nav-badge{display:none;}.nav-github{display:none;}.burger{display:flex;}}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:8rem 5vw 5rem;position:relative;overflow:hidden;}
+.hero-orb1{position:absolute;width:750px;height:750px;background:radial-gradient(circle,rgba(139,92,246,.09) 0%,transparent 65%);top:-250px;right:-150px;pointer-events:none;}
+.hero-orb2{position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(6,182,212,.06) 0%,transparent 65%);bottom:-100px;left:-100px;pointer-events:none;}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(139,92,246,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.025) 1px,transparent 1px);background-size:50px 50px;pointer-events:none;}
+.hero-content{position:relative;z-index:1;max-width:880px;}
+
+.alt-badge{display:inline-flex;align-items:center;gap:.7rem;font-family:'Space Mono',monospace;font-size:.68rem;color:var(--green);letter-spacing:.14em;text-transform:uppercase;background:rgba(34,197,94,.07);border:1px solid rgba(34,197,94,.22);padding:.45rem 1.1rem;border-radius:6px;margin-bottom:2rem;opacity:0;animation:fu .6s .1s forwards;}
+.alt-badge .blink{width:7px;height:7px;border-radius:50%;background:var(--green);animation:pulse-dot 1.5s ease infinite;flex-shrink:0;}
+
+h1.hero-name{font-size:clamp(3.5rem,9vw,8rem);font-weight:800;line-height:.88;letter-spacing:-.04em;opacity:0;animation:fu .6s .22s forwards;margin-bottom:1.4rem;}
+h1.hero-name .fn{display:block;color:var(--text);}
+h1.hero-name .ln{display:block;background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% auto;animation:gradient-shift 4s ease infinite;}
+@keyframes gradient-shift{0%{background-position:0%}50%{background-position:100%}100%{background-position:0%}}
+
+.hero-role{font-family:'Space Mono',monospace;font-size:.85rem;color:var(--accent2);letter-spacing:.1em;margin-bottom:1rem;opacity:0;animation:fu .6s .32s forwards;}
+.hero-tagline{font-size:1.05rem;color:var(--soft);line-height:1.9;max-width:640px;margin-bottom:2rem;opacity:0;animation:fu .6s .42s forwards;}
+.hero-tagline b{color:var(--text);}
+.hero-tagline .hl{color:var(--accent);background:rgba(139,92,246,.1);padding:.1rem .4rem;border-radius:4px;font-weight:700;}
+
+.dispo-block{display:inline-flex;align-items:center;gap:1.2rem;flex-wrap:wrap;background:var(--card);border:1px solid rgba(34,197,94,.2);border-radius:var(--radius);padding:1rem 1.5rem;margin-bottom:2.5rem;opacity:0;animation:fu .6s .55s forwards;}
+.dispo-item{display:flex;flex-direction:column;gap:.2rem;}
+.dispo-label{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);letter-spacing:.12em;text-transform:uppercase;}
+.dispo-val{font-size:.88rem;font-weight:800;color:var(--text);}
+.dispo-val.green{color:var(--green);}
+.dispo-sep{width:1px;height:36px;background:var(--border);}
+
+.hero-actions{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fu .6s .68s forwards;}
+.btn-primary{padding:.85rem 1.8rem;background:var(--accent);color:#fff;border:none;border-radius:8px;font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-primary:hover{background:#7c3aed;box-shadow:var(--glow);transform:translateY(-2px);}
+.btn-outline{padding:.85rem 1.8rem;background:transparent;color:var(--text);border:1.5px solid var(--border);border-radius:8px;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-outline:hover{border-color:var(--accent);color:var(--accent);}
+.btn-github{padding:.85rem 1.8rem;background:transparent;color:var(--soft);border:1.5px solid rgba(255,255,255,.1);border-radius:8px;font-family:'Space Mono',monospace;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:all .25s;display:inline-flex;align-items:center;gap:.5rem;}
+.btn-github:hover{border-color:var(--soft);color:var(--text);}
+
+.hero-stats{display:flex;gap:3rem;margin-top:4rem;padding-top:2.5rem;border-top:1px solid var(--border);opacity:0;animation:fu .6s .82s forwards;flex-wrap:wrap;}
+.hstat .num{font-family:'Space Mono',monospace;font-size:2rem;font-weight:700;color:var(--accent);line-height:1;}
+.hstat .lbl{font-size:.78rem;color:var(--muted);margin-top:.35rem;line-height:1.5;}
+
+/* SECTIONS */
+section{padding:6rem 5vw;position:relative;}
+.eyebrow{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--accent);letter-spacing:.25em;text-transform:uppercase;margin-bottom:.7rem;display:flex;align-items:center;gap:.6rem;}
+.eyebrow::before{content:'';width:20px;height:1px;background:var(--accent);}
+.eyebrow.cyan{color:var(--accent2);}
+.eyebrow.cyan::before{background:var(--accent2);}
+.eyebrow.pink{color:var(--accent3);}
+.eyebrow.pink::before{background:var(--accent3);}
+.eyebrow.green{color:var(--green);}
+.eyebrow.green::before{background:var(--green);}
+h2.sec-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:1rem;}
+h2.sec-title em{font-style:normal;color:var(--accent);}
+h2.sec-title em.cyan{color:var(--accent2);}
+h2.sec-title em.green{color:var(--green);}
+.sec-sub{font-size:.95rem;color:var(--soft);line-height:1.85;max-width:600px;margin-bottom:3rem;}
+
+/* POSTES VISÉS */
+#postes{background:var(--s1);}
+.postes-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-bottom:2rem;}
+.poste-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:1.8rem;transition:all .3s;position:relative;overflow:hidden;}
+.poste-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;}
+.poste-card.c1::before{background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.poste-card.c2::before{background:linear-gradient(90deg,var(--accent2),var(--accent3));}
+.poste-card.c3::before{background:linear-gradient(90deg,var(--green),var(--accent2));}
+.poste-card:hover{border-color:rgba(139,92,246,.35);transform:translateY(-4px);box-shadow:var(--glow);}
+.pc-icon{font-size:2rem;margin-bottom:.8rem;}
+.pc-title{font-size:1.05rem;font-weight:800;margin-bottom:.5rem;}
+.pc-desc{font-size:.84rem;color:var(--soft);line-height:1.75;margin-bottom:1rem;}
+.pc-tags{display:flex;flex-wrap:wrap;gap:.35rem;}
+.pctag{font-family:'Space Mono',monospace;font-size:.6rem;padding:.22rem .55rem;border-radius:3px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.15);color:var(--accent);}
+.pctag.cyan{background:rgba(6,182,212,.08);border-color:rgba(6,182,212,.2);color:var(--accent2);}
+.pctag.green{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.2);color:var(--green);}
+
+.alt-banner{background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(6,182,212,.04));border:1px solid rgba(34,197,94,.2);border-radius:var(--radius);padding:1.8rem 2rem;display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;}
+.ab-left .ab-title{font-size:1.1rem;font-weight:800;margin-bottom:.4rem;}
+.ab-left .ab-sub{font-size:.85rem;color:var(--soft);line-height:1.75;max-width:520px;}
+.ab-left .ab-sub b{color:var(--text);}
+.ab-right{display:flex;flex-direction:column;gap:.65rem;flex-shrink:0;}
+.ab-item{display:flex;align-items:center;gap:.65rem;}
+.ab-dot{width:7px;height:7px;border-radius:50%;background:var(--green);flex-shrink:0;}
+.ab-dot.orange{background:var(--orange);}
+.ab-text{font-family:'Space Mono',monospace;font-size:.68rem;color:var(--soft);}
+.ab-text b{color:var(--text);}
+
+/* PARCOURS */
+#parcours{background:var(--bg);}
+.timeline{position:relative;padding-left:2.5rem;}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--accent),var(--accent2),transparent);}
+.tl-item{position:relative;padding:0 0 2.5rem 2rem;}
+.tl-dot{position:absolute;left:-2.5rem;top:4px;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 14px rgba(139,92,246,.55);transform:translateX(1px);}
+.tl-dot.cyan{background:var(--accent2);box-shadow:0 0 14px rgba(6,182,212,.55);}
+.tl-dot.now{background:linear-gradient(135deg,var(--green),var(--accent2));width:16px;height:16px;transform:translateX(-1px);box-shadow:0 0 18px rgba(34,197,94,.6);}
+.tl-date{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent);letter-spacing:.15em;margin-bottom:.3rem;}
+.tl-date.cyan{color:var(--accent2);}
+.tl-date.green{color:var(--green);}
+.tl-title{font-size:1rem;font-weight:800;margin-bottom:.3rem;}
+.tl-desc{font-size:.85rem;color:var(--soft);line-height:1.75;max-width:640px;}
+.tl-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.6rem;}
+.tl-tag{font-family:'Space Mono',monospace;font-size:.6rem;padding:.2rem .55rem;border-radius:3px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.15);color:var(--accent);}
+.now-pill{display:inline-flex;align-items:center;gap:.4rem;font-family:'Space Mono',monospace;font-size:.6rem;color:var(--green);background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25);padding:.2rem .6rem;border-radius:4px;margin-bottom:.4rem;}
+
+/* COMPÉTENCES */
+#competences{background:var(--s1);}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.2rem;}
+.skill-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:1.5rem;transition:all .3s;}
+.skill-card:hover{border-color:rgba(139,92,246,.35);transform:translateY(-3px);box-shadow:var(--glow);}
+.sk-icon{font-size:1.6rem;margin-bottom:.7rem;}
+.sk-name{font-weight:800;font-size:.95rem;margin-bottom:.3rem;}
+.sk-level{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--muted);margin-bottom:.9rem;line-height:1.5;}
+.sk-bar-wrap{display:flex;align-items:center;gap:.6rem;}
+.sk-bar{flex:1;height:5px;background:rgba(255,255,255,.07);border-radius:3px;overflow:hidden;}
+.sk-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.sk-pct{font-family:'Space Mono',monospace;font-size:.58rem;color:var(--muted);white-space:nowrap;}
+.skills-label{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin:2.5rem 0 1rem;padding:.35rem .8rem;background:rgba(139,92,246,.08);border-left:2px solid var(--accent);border-radius:0 4px 4px 0;display:inline-block;}
+
+/* PROJETS */
+#projets{background:var(--bg);}
+.projets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:1.5rem;}
+.projet-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s;display:flex;flex-direction:column;}
+.projet-card:hover{border-color:rgba(139,92,246,.35);transform:translateY(-5px);box-shadow:var(--glow);}
+.projet-header{padding:1.8rem 1.8rem 1.2rem;background:linear-gradient(135deg,rgba(139,92,246,.08),transparent);border-bottom:1px solid var(--border);}
+.projet-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.8rem;}
+.projet-icon{font-size:2rem;}
+.projet-badge{font-family:'Space Mono',monospace;font-size:.58rem;padding:.25rem .65rem;border-radius:20px;letter-spacing:.08em;}
+.pb-g{background:rgba(34,197,94,.1);color:var(--green);border:1px solid rgba(34,197,94,.2);}
+.pb-c{background:rgba(6,182,212,.1);color:var(--accent2);border:1px solid rgba(6,182,212,.2);}
+.pb-o{background:rgba(249,115,22,.1);color:var(--orange);border:1px solid rgba(249,115,22,.2);}
+.projet-title{font-size:1.1rem;font-weight:800;margin-bottom:.4rem;}
+.projet-sub{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--muted);letter-spacing:.08em;}
+.projet-body{padding:1.5rem 1.8rem;flex:1;display:flex;flex-direction:column;}
+.projet-desc{font-size:.85rem;color:var(--soft);line-height:1.8;margin-bottom:1.2rem;}
+.projet-missions{list-style:none;display:flex;flex-direction:column;gap:.45rem;margin-bottom:1.2rem;}
+.projet-missions li{font-size:.8rem;color:var(--soft);padding-left:1.1rem;position:relative;line-height:1.55;}
+.projet-missions li::before{content:'▸';position:absolute;left:0;color:var(--accent);font-size:.72rem;}
+.projet-tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.2rem;}
+.ptag{font-family:'Space Mono',monospace;font-size:.6rem;padding:.22rem .52rem;border-radius:3px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.15);color:var(--accent);}
+.ptag.c{background:rgba(6,182,212,.08);border-color:rgba(6,182,212,.2);color:var(--accent2);}
+.ptag.g{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.2);color:var(--green);}
+.projet-link{display:inline-flex;align-items:center;gap:.4rem;font-family:'Space Mono',monospace;font-size:.65rem;color:var(--accent2);text-decoration:none;transition:all .2s;margin-top:auto;}
+.projet-link:hover{color:var(--accent);gap:.7rem;}
+
+.fz-featured{background:linear-gradient(135deg,rgba(249,115,22,.07),rgba(239,68,68,.04));border:1px solid rgba(249,115,22,.18);border-radius:16px;padding:2.5rem;margin-top:2rem;position:relative;overflow:hidden;}
+.fz-featured::before{content:'FITZZONE';position:absolute;right:-20px;top:-10px;font-family:'Space Mono',monospace;font-size:6rem;font-weight:700;color:rgba(249,115,22,.04);pointer-events:none;}
+.fz-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem;}
+.fz-label{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--orange);letter-spacing:.18em;margin-bottom:.3rem;}
+.fz-title{font-size:1.4rem;font-weight:800;margin-bottom:.3rem;}
+.fz-sub{font-size:.85rem;color:var(--soft);}
+.fz-btn{display:inline-flex;align-items:center;gap:.5rem;background:#f97316;color:#000;padding:.75rem 1.5rem;border-radius:8px;font-family:'Space Mono',monospace;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:all .25s;white-space:nowrap;}
+.fz-btn:hover{background:#ea6c0a;box-shadow:0 0 28px rgba(249,115,22,.3);transform:translateY(-2px);}
+.fz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem;margin-bottom:1.5rem;}
+.fz-item{background:rgba(0,0,0,.3);border:1px solid rgba(249,115,22,.1);border-radius:8px;padding:1rem;}
+.fz-item-icon{font-size:1.3rem;margin-bottom:.4rem;}
+.fz-item-title{font-size:.85rem;font-weight:800;margin-bottom:.25rem;}
+.fz-item-desc{font-size:.75rem;color:var(--soft);line-height:1.55;}
+.fz-tags{display:flex;flex-wrap:wrap;gap:.5rem;}
+.fz-tag{font-family:'Space Mono',monospace;font-size:.6rem;padding:.25rem .6rem;border-radius:3px;background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.2);color:var(--orange);}
+
+/* SITUATIONS PRO */
+#stages{background:var(--s1);}
+.stages-wrapper{display:grid;grid-template-columns:1fr 1fr;gap:2rem;}
+@media(max-width:768px){.stages-wrapper{grid-template-columns:1fr;}}
+.stage-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:2rem;position:relative;overflow:hidden;transition:all .3s;}
+.stage-card::before{content:'';position:absolute;top:0;left:0;width:3px;height:100%;background:linear-gradient(180deg,var(--accent),var(--accent2));}
+.stage-card:hover{border-color:rgba(139,92,246,.3);transform:translateY(-3px);}
+.stage-num{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--accent);letter-spacing:.14em;margin-bottom:.5rem;}
+.stage-title{font-size:1.15rem;font-weight:800;margin-bottom:.3rem;}
+.stage-company{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--muted);margin-bottom:1.2rem;}
+.stage-missions{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+.stage-missions li{font-size:.85rem;color:var(--soft);padding-left:1.2rem;position:relative;line-height:1.6;}
+.stage-missions li::before{content:'→';position:absolute;left:0;color:var(--accent);}
+.stage-tags{margin-top:1.2rem;display:flex;flex-wrap:wrap;gap:.4rem;}
+.stag{font-family:'Space Mono',monospace;font-size:.62rem;padding:.25rem .6rem;border-radius:3px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.15);color:var(--accent);}
+
+/* RÉFÉRENTIEL */
+#referentiel{background:var(--bg);}
+.ref-intro{background:linear-gradient(135deg,rgba(6,182,212,.06),rgba(139,92,246,.04));border:1px solid rgba(6,182,212,.18);border-radius:10px;padding:1.3rem 1.6rem;margin-bottom:2rem;font-size:.88rem;color:var(--soft);line-height:1.8;}
+.ref-intro b{color:var(--text);}
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;}
+.ref-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.2rem 1.5rem;display:flex;gap:1rem;align-items:flex-start;transition:all .3s;}
+.ref-card:hover{border-color:rgba(6,182,212,.3);transform:translateX(4px);}
+.ref-code{font-family:'Space Mono',monospace;font-size:.7rem;color:var(--accent2);background:rgba(6,182,212,.08);border:1px solid rgba(6,182,212,.2);padding:.25rem .55rem;border-radius:3px;white-space:nowrap;margin-top:2px;}
+.ref-text{font-size:.85rem;color:var(--soft);line-height:1.6;}
+.ref-text strong{color:var(--text);font-size:.88rem;display:block;margin-bottom:.25rem;}
+
+/* VEILLE */
+#veille{background:var(--s1);}
+.veille-block{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:2rem;}
+.veille-header{padding:2rem;border-bottom:1px solid var(--border);display:flex;gap:1.5rem;align-items:flex-start;background:linear-gradient(135deg,rgba(139,92,246,.06),transparent);}
+.vnum{font-family:'Space Mono',monospace;font-size:.6rem;letter-spacing:.14em;color:#fff;background:var(--accent);padding:.3rem .7rem;border-radius:3px;white-space:nowrap;margin-top:3px;}
+.vnum.v2{background:var(--accent3);}
+.vannee{font-family:'Space Mono',monospace;font-size:.64rem;color:var(--muted);letter-spacing:.1em;margin-bottom:.3rem;}
+.vtitle{font-size:1.2rem;font-weight:800;margin-bottom:.4rem;}
+.vsub{font-size:.85rem;color:var(--soft);line-height:1.65;}
+.veille-body{padding:2rem;display:flex;flex-direction:column;gap:2rem;}
+.vsect-title{font-family:'Space Mono',monospace;font-size:.63rem;color:var(--accent);letter-spacing:.2em;text-transform:uppercase;margin-bottom:1rem;}
+.vsect-title.pink{color:var(--accent3);}
+.vcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:.8rem;}
+.vcard{background:var(--s2);border:1px solid var(--border);border-radius:8px;padding:1.1rem;transition:all .3s;}
+.vcard:hover{border-color:rgba(139,92,246,.28);}
+.vcard.pink:hover{border-color:rgba(244,114,182,.28);}
+.vcard-icon{font-size:1.3rem;margin-bottom:.5rem;}
+.vcard-title{font-size:.88rem;font-weight:800;margin-bottom:.3rem;}
+.vcard-desc{font-size:.78rem;color:var(--soft);line-height:1.65;}
+.vsources{display:flex;flex-wrap:wrap;gap:.4rem;}
+.vsrc{font-family:'Space Mono',monospace;font-size:.6rem;padding:.22rem .55rem;border-radius:3px;background:rgba(139,92,246,.08);border:1px solid rgba(139,92,246,.18);color:var(--accent);}
+.vsrc.pink{background:rgba(244,114,182,.06);border-color:rgba(244,114,182,.2);color:var(--accent3);}
+.vconclusion{background:var(--s2);border-radius:8px;padding:1.2rem 1.5rem;border-left:3px solid var(--accent);font-size:.86rem;color:var(--soft);line-height:1.85;}
+.vconclusion.pink{border-left-color:var(--accent3);}
+.vconclusion b{color:var(--text);}
+
+/* PROFIL */
+#profil{background:var(--bg);}
+.profil-layout{display:grid;grid-template-columns:300px 1fr;gap:4rem;align-items:start;}
+@media(max-width:900px){.profil-layout{grid-template-columns:1fr;gap:2rem;}}
+.id-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;}
+.id-top{height:160px;background:linear-gradient(135deg,rgba(139,92,246,.22),rgba(6,182,212,.1));display:flex;align-items:center;justify-content:center;}
+.id-avatar{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800;color:#fff;border:3px solid rgba(139,92,246,.4);box-shadow:0 0 30px rgba(139,92,246,.3);position:relative;}
+.id-avatar::after{content:'';position:absolute;inset:-6px;border-radius:50%;border:1.5px solid rgba(139,92,246,.2);animation:spin 10s linear infinite;}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.id-bottom{padding:1.5rem;}
+.id-name{font-size:1.1rem;font-weight:800;margin-bottom:.2rem;}
+.id-role{font-family:'Space Mono',monospace;font-size:.63rem;color:var(--green);letter-spacing:.1em;margin-bottom:1.2rem;}
+.id-info{list-style:none;display:flex;flex-direction:column;gap:.75rem;}
+.id-info li{font-size:.82rem;color:var(--muted);display:flex;gap:.6rem;align-items:flex-start;line-height:1.5;}
+.id-github{display:inline-flex;align-items:center;gap:.5rem;font-family:'Space Mono',monospace;font-size:.63rem;color:var(--accent);text-decoration:none;margin-top:1rem;border:1px solid rgba(139,92,246,.2);padding:.35rem .75rem;border-radius:5px;transition:all .2s;}
+.id-github:hover{background:rgba(139,92,246,.1);border-color:rgba(139,92,246,.4);}
+
+.profil-text p{font-size:.92rem;line-height:1.95;color:var(--soft);margin-bottom:1.25rem;}
+.profil-text p b{color:var(--text);}
+.profil-text p .ac{color:var(--accent);}
+.profil-text p .cy{color:var(--accent2);}
+.motivation-box{background:linear-gradient(135deg,rgba(34,197,94,.07),rgba(6,182,212,.04));border:1px solid rgba(34,197,94,.18);border-radius:12px;padding:1.5rem;margin-top:1.5rem;}
+.mb-title{font-family:'Space Mono',monospace;font-size:.65rem;color:var(--green);letter-spacing:.2em;text-transform:uppercase;margin-bottom:.8rem;}
+.mb-text{font-size:.87rem;color:var(--soft);line-height:1.9;}
+.mb-text b{color:var(--text);}
+
+/* FOOTER */
+footer{background:var(--s1);border-top:1px solid var(--border);padding:3rem 5vw;}
+.footer-top{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:2rem;margin-bottom:2rem;}
+.fl-logo{font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;color:var(--accent);margin-bottom:.4rem;}
+.fl-sub{font-size:.8rem;color:var(--muted);line-height:1.65;max-width:260px;}
+.fl-links h4{font-family:'Space Mono',monospace;font-size:.62rem;color:var(--accent);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.75rem;}
+.fl-links ul{list-style:none;display:flex;flex-direction:column;gap:.45rem;}
+.fl-links a{font-size:.82rem;color:var(--muted);text-decoration:none;transition:color .2s;}
+.fl-links a:hover{color:var(--accent);}
+.footer-bottom{border-top:1px solid var(--border);padding-top:1.5rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;}
+.footer-bottom p{font-family:'Space Mono',monospace;font-size:.64rem;color:var(--muted);}
+.footer-bottom span{color:var(--accent);}
+.footer-pill{font-family:'Space Mono',monospace;font-size:.62rem;background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.22);color:var(--green);padding:.3rem .8rem;border-radius:4px;}
+
+/* ANIMATIONS */
+@keyframes fu{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+.reveal.visible{opacity:1;transform:none;}
+
+@media(max-width:600px){
+  h1.hero-name{font-size:clamp(2.8rem,14vw,5rem);}
+  .hero-stats{gap:2rem;}
+  .dispo-block{flex-direction:column;gap:.6rem;}
+  .dispo-sep{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="main-nav">
+  <a href="#" class="nav-logo"><div class="dot"></div>Kadi Youssouf</a>
+  <ul class="nav-links">
+    <li><a href="#postes">Alternance</a></li>
+    <li><a href="#parcours">Parcours</a></li>
+    <li><a href="#competences">Compétences</a></li>
+    <li><a href="#projets">Projets</a></li>
+    <li><a href="#stages">Situations pro</a></li>
+    <li><a href="#referentiel">Référentiel</a></li>
+    <li><a href="#veille">Veille</a></li>
+    <li><a href="#profil">Profil</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="https://github.com/youssouf94-st" target="_blank" class="nav-github">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+      GitHub
+    </a>
+    <div class="nav-badge">🟢 Alternance 2026</div>
+  </div>
+  <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobile-menu">
+  <a href="#postes" onclick="closeMobile()">Alternance</a>
+  <a href="#parcours" onclick="closeMobile()">Parcours</a>
+  <a href="#competences" onclick="closeMobile()">Compétences</a>
+  <a href="#projets" onclick="closeMobile()">Projets</a>
+  <a href="#stages" onclick="closeMobile()">Situations pro</a>
+  <a href="#referentiel" onclick="closeMobile()">Référentiel</a>
+  <a href="#veille" onclick="closeMobile()">Veille</a>
+  <a href="#profil" onclick="closeMobile()">Profil</a>
+  <a href="https://github.com/youssouf94-st" target="_blank">⌥ GitHub</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-orb1"></div><div class="hero-orb2"></div><div class="hero-grid"></div>
+  <div class="hero-content">
+
+    <div class="alt-badge"><span class="blink"></span>Disponible en alternance · Rentrée 2026</div>
+
+    <h1 class="hero-name"><span class="fn">Kadi</span><span class="ln">Youssouf</span></h1>
+
+    <div class="hero-role">Développeur Web · Fullstack · Logiciel</div>
+
+    <p class="hero-tagline">
+      Étudiant en <b>Bachelor Développement en alternance</b>, issu d'un BTS SIO option SLAM (IRIS Paris). Deux projets livrés, un stage en entreprise, une vraie passion pour le dev. Je recherche une <span class="hl">alternance développeur</span> pour contribuer concrètement à vos projets.
+    </p>
+
+    <div class="dispo-block">
+      <div class="dispo-item"><div class="dispo-label">Statut</div><div class="dispo-val green">🟢 Disponible</div></div>
+      <div class="dispo-sep"></div>
+      <div class="dispo-item"><div class="dispo-label">Formation</div><div class="dispo-val">Bachelor Développement en alternance</div></div>
+      <div class="dispo-sep"></div>
+      <div class="dispo-item"><div class="dispo-label">Contrat</div><div class="dispo-val">Alternance · 2026</div></div>
+      <div class="dispo-sep"></div>
+      <div class="dispo-item"><div class="dispo-label">Zone</div><div class="dispo-val">Lyon / Île-de-France</div></div>
+    </div>
+
+    <div class="hero-actions">
+      <a href="#projets" class="btn-primary">🚀 Voir mes projets</a>
+      <a href="#postes" class="btn-outline">💼 Postes visés</a>
+      <a href="mailto:youssoufkadi99@gmail.com" class="btn-outline">📧 Me contacter</a>
+      <a href="https://github.com/youssouf94-st" target="_blank" class="btn-github">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+    </div>
+
+    <div class="hero-stats">
+      <div class="hstat"><div class="num">2</div><div class="lbl">Ans BTS SIO<br>option SLAM</div></div>
+      <div class="hstat"><div class="num">2</div><div class="lbl">Projets<br>livrés</div></div>
+      <div class="hstat"><div class="num">5+</div><div class="lbl">Technologies<br>maîtrisées</div></div>
+      <div class="hstat"><div class="num">3</div><div class="lbl">Formations<br>supérieures</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- POSTES VISÉS -->
+<section id="postes">
+  <div class="eyebrow green">Recherche d'alternance</div>
+  <h2 class="sec-title">Postes <em class="green">visés</em></h2>
+  <p class="sec-sub">En Bachelor Développement en alternance, je recherche une entreprise pour réaliser mon alternance à partir de la rentrée 2026.</p>
+
+  <div class="postes-grid">
+    <div class="poste-card c1 reveal">
+      <div class="pc-icon">🌐</div>
+      <div class="pc-title">Développeur Web Front-End</div>
+      <div class="pc-desc">Intégration d'interfaces, développement de composants, respect des maquettes Figma, optimisation responsive et performances web.</div>
+      <div class="pc-tags"><span class="pctag">HTML5</span><span class="pctag">CSS3</span><span class="pctag">JavaScript</span><span class="pctag cyan">React (apprentissage)</span></div>
+    </div>
+    <div class="poste-card c2 reveal">
+      <div class="pc-icon">⚙️</div>
+      <div class="pc-title">Développeur Web Back-End</div>
+      <div class="pc-desc">Développement d'APIs, gestion de bases de données, logique serveur, traitement de données et sécurité applicative de base.</div>
+      <div class="pc-tags"><span class="pctag">PHP</span><span class="pctag">SQL / MySQL</span><span class="pctag cyan">Python</span><span class="pctag cyan">API REST</span></div>
+    </div>
+    <div class="poste-card c3 reveal">
+      <div class="pc-icon">🔧</div>
+      <div class="pc-title">Développeur Logiciel / Fullstack</div>
+      <div class="pc-desc">Développement de bout en bout : analyse du besoin, conception, développement, tests et livraison d'une solution complète.</div>
+      <div class="pc-tags"><span class="pctag green">Fullstack</span><span class="pctag">UML / Merise</span><span class="pctag cyan">Git</span><span class="pctag green">Cycle complet</span></div>
+    </div>
+  </div>
+
+  <div class="alt-banner reveal">
+    <div class="ab-left">
+      <div class="ab-title">📋 Kadi Youssouf — Alternant développeur</div>
+      <div class="ab-sub">Actuellement en <b>Bachelor Développement en alternance</b>, je cherche une entreprise partenaire pour mon alternance. Issu du BTS SIO SLAM (IRIS Paris), j'apporte des compétences concrètes : deux projets livrés, un stage réel chez HY Conseil, et un profil analytique développé sur 3 formations supérieures.</div>
+    </div>
+    <div class="ab-right">
+      <div class="ab-item"><span class="ab-dot"></span><div class="ab-text"><b>Dispo :</b> Rentrée 2026</div></div>
+      <div class="ab-item"><span class="ab-dot"></span><div class="ab-text"><b>Rythme :</b> 3 semaines entreprise / 1 semaine école</div></div>
+      <div class="ab-item"><span class="ab-dot orange"></span><div class="ab-text"><b>Zone :</b> Lyon / Île-de-France</div></div>
+      <div class="ab-item"><span class="ab-dot orange"></span><div class="ab-text"><b>Mail :</b> youssoufkadi99@gmail.com</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PARCOURS -->
+<section id="parcours">
+  <div class="eyebrow">Chronologie</div>
+  <h2 class="sec-title">Mon <em>parcours</em></h2>
+  <p class="sec-sub">Un profil pluridisciplinaire — Maths, Diététique, puis Informatique — qui forge une approche analytique et rigoureuse rare chez un développeur junior.</p>
+  <div class="timeline">
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2020</div>
+      <div class="tl-title">Baccalauréat Scientifique</div>
+      <div class="tl-desc">Solide base en mathématiques, physique et logique — fondations d'une pensée analytique.</div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2020 – 2022</div>
+      <div class="tl-title">Licence 2 Mathématiques</div>
+      <div class="tl-desc">Algèbre, analyse, probabilités, logique formelle. Développement d'une pensée abstraite directement applicable à l'algorithmique et à la conception logicielle.</div>
+      <div class="tl-tags"><span class="tl-tag">Algèbre</span><span class="tl-tag">Analyse</span><span class="tl-tag">Logique formelle</span><span class="tl-tag">Probabilités</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot cyan"></div>
+      <div class="tl-date cyan">2022 – 2024</div>
+      <div class="tl-title">BTS Diététique</div>
+      <div class="tl-desc">Formation approfondie en nutrition et accompagnement. Développe le sens de l'analyse des besoins et l'adaptation à chaque profil — transposable directement en développement orienté utilisateur.</div>
+      <div class="tl-tags"><span class="tl-tag">Analyse des besoins</span><span class="tl-tag">Vulgarisation</span><span class="tl-tag">Relation client</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2024 – 2025</div>
+      <div class="tl-title">1ère année BTS SIO SLAM · IRIS Paris</div>
+      <div class="tl-desc">Entrée en informatique. HTML/CSS, PHP, SQL, algorithmique, UML/Merise. Réalisation du site FitZone de A à Z — premier projet complet livré en autonomie.</div>
+      <div class="tl-tags"><span class="tl-tag">HTML5/CSS3</span><span class="tl-tag">PHP</span><span class="tl-tag">SQL</span><span class="tl-tag">UML</span><span class="tl-tag">Merise</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot"></div>
+      <div class="tl-date">2025 – 2026</div>
+      <div class="tl-title">2ème année BTS SIO SLAM + Stage HY Conseil · IRIS Paris</div>
+      <div class="tl-desc">Approfondissement SLAM. Stage chez HY Conseil : refonte visuelle complète de la plateforme web du cabinet. Cycle complet — audit, conception, développement, tests, déploiement, validation client.</div>
+      <div class="tl-tags"><span class="tl-tag">CSS3 avancé</span><span class="tl-tag">Templates</span><span class="tl-tag">Git</span><span class="tl-tag">Responsive</span><span class="tl-tag">Relation client</span></div>
+    </div>
+    <div class="tl-item reveal">
+      <div class="tl-dot now"></div>
+      <div class="now-pill"><span>●</span>En cours</div>
+      <div class="tl-date green">2026 → Aujourd'hui</div>
+      <div class="tl-title" style="color:var(--green)">Bachelor Développement en alternance</div>
+      <div class="tl-desc">Formation en Bachelor Développement en alternance. Approfondissement fullstack, bonnes pratiques, architecture applicative. <b>Recherche active d'alternance en entreprise.</b></div>
+      <div class="tl-tags">
+        <span class="tl-tag" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25);color:var(--green)">Bachelor Dev</span>
+        <span class="tl-tag" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25);color:var(--green)">Bachelor Dev</span>
+        <span class="tl-tag" style="background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.25);color:var(--green)">Alternance recherchée</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPÉTENCES -->
+<section id="competences">
+  <div class="eyebrow">Stack technique</div>
+  <h2 class="sec-title">Mes <em>compétences</em></h2>
+  <p class="sec-sub">Compétences acquises en BTS SIO SLAM et en situations professionnelles. En cours d'approfondissement en Bachelor Développement.</p>
+
+  <div class="skills-label">🌐 Front-End</div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="sk-icon">🌐</div><div class="sk-name">HTML5</div><div class="sk-level">Sémantique · Accessibilité · Structure</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:85%"></div></div><span class="sk-pct">85%</span></div></div>
+    <div class="skill-card reveal"><div class="sk-icon">🎨</div><div class="sk-name">CSS3 Avancé</div><div class="sk-level">Flexbox · Grid · Animations · Responsive</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div><span class="sk-pct">80%</span></div></div>
+    <div class="skill-card reveal"><div class="sk-icon">⚡</div><div class="sk-name">JavaScript</div><div class="sk-level">DOM · Events · Fetch API · ES6+</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:60%"></div></div><span class="sk-pct">60%</span></div></div>
+  </div>
+
+  <div class="skills-label">🔧 Back-End</div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="sk-icon">🐘</div><div class="sk-name">PHP</div><div class="sk-level">Formulaires · Sessions · CRUD</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:65%"></div></div><span class="sk-pct">65%</span></div></div>
+    <div class="skill-card reveal"><div class="sk-icon">🗄️</div><div class="sk-name">SQL / MySQL</div><div class="sk-level">Requêtes · Jointures · Modélisation</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:65%"></div></div><span class="sk-pct">65%</span></div></div>
+    <div class="skill-card reveal"><div class="sk-icon">🐍</div><div class="sk-name">Python</div><div class="sk-level">Scripts · Automatisation · Logique</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:55%"></div></div><span class="sk-pct">55%</span></div></div>
+  </div>
+
+  <div class="skills-label">🛠️ Outils & Méthodes</div>
+  <div class="skills-grid">
+    <div class="skill-card reveal"><div class="sk-icon">🔧</div><div class="sk-name">Git / GitHub</div><div class="sk-level">Versioning · Branches · Commits</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:65%"></div></div><span class="sk-pct">65%</span></div></div>
+    <div class="skill-card reveal"><div class="sk-icon">📐</div><div class="sk-name">UML / Merise</div><div class="sk-level">MCD · MLD · Diagrammes de classes</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:60%"></div></div><span class="sk-pct">60%</span></div></div>
+    <div class="skill-card reveal"><div class="sk-icon">🛠️</div><div class="sk-name">VS Code · DevTools</div><div class="sk-level">IDE · Debug · Inspection réseau</div><div class="sk-bar-wrap"><div class="sk-bar"><div class="sk-fill" style="width:80%"></div></div><span class="sk-pct">80%</span></div></div>
+  </div>
+</section>
+
+<!-- PROJETS -->
+<section id="projets">
+  <div class="eyebrow pink">Réalisations concrètes</div>
+  <h2 class="sec-title">Mes <em style="color:var(--accent3)">projets</em></h2>
+  <p class="sec-sub">Deux projets livrés en conditions réelles — du cahier des charges au déploiement. Pas des exercices : des solutions fonctionnelles.</p>
+
+  <div class="projets-grid">
+    <div class="projet-card reveal">
+      <div class="projet-header">
+        <div class="projet-top"><div class="projet-icon">💪</div><span class="projet-badge pb-o">EN LIGNE · PROJET COMPLET</span></div>
+        <div class="projet-title">FitZone — Site coaching musculation</div>
+        <div class="projet-sub">1ère année BTS SIO · 2024–2025 · Projet personnel</div>
+      </div>
+      <div class="projet-body">
+        <div class="projet-desc">Site coaching développé de A à Z en autonomie complète. Conçu, maquetté, codé, testé, déployé. Formspree API pour emails réels, calculateur de macros, 3 programmes d'entraînement, système de commentaires fonctionnel.</div>
+        <ul class="projet-missions">
+          <li>Analyse des besoins et rédaction du cahier des charges</li>
+          <li>Développement HTML5/CSS3 responsive avec Flexbox</li>
+          <li>Intégration PHP — formulaire de contact réel via Formspree API</li>
+          <li>Calculateur de macros personnalisé (TDEE, formule Mifflin-St Jeor)</li>
+          <li>3 programmes d'entraînement interactifs avec 20+ exercices détaillés</li>
+          <li>Tests multi-navigateurs et validation responsive via DevTools</li>
+        </ul>
+        <div class="projet-tags">
+          <span class="ptag">HTML5</span><span class="ptag">CSS3</span><span class="ptag">JavaScript</span>
+          <span class="ptag c">PHP</span><span class="ptag c">Formspree API</span>
+          <span class="ptag g">Responsive</span><span class="ptag g">Déployé</span>
+        </div>
+        <a href="https://youssouf94-st.github.io/FIT-ZONE" target="_blank" class="projet-link">🔗 Voir le site FitZone →</a>
+      </div>
+    </div>
+
+    <div class="projet-card reveal">
+      <div class="projet-header">
+        <div class="projet-top"><div class="projet-icon">🏢</div><span class="projet-badge pb-c">STAGE · ENTREPRISE RÉELLE</span></div>
+        <div class="projet-title">HY Conseil — Refonte visuelle plateforme</div>
+        <div class="projet-sub">2ème année BTS SIO · Stage · 2025–2026</div>
+      </div>
+      <div class="projet-body">
+        <div class="projet-desc">Refonte visuelle complète de la plateforme web d'un cabinet de conseil. Intervention sur base existante — audit, sélection de template, personnalisation CSS avancée, validation client itérative, mise en production.</div>
+        <ul class="projet-missions">
+          <li>Audit visuel de la plateforme (UX, lisibilité, mobile)</li>
+          <li>Sélection et intégration d'un template HTML/CSS professionnel</li>
+          <li>Personnalisation CSS — charte graphique, typographie, couleurs</li>
+          <li>Ajout d'éléments graphiques (icônes, sections, bandeaux)</li>
+          <li>Tests responsives via Chrome DevTools (mobile/tablette/desktop)</li>
+          <li>Validation itérative avec le responsable · Mise en production</li>
+        </ul>
+        <div class="projet-tags">
+          <span class="ptag">CSS3 avancé</span><span class="ptag">Templates HTML</span>
+          <span class="ptag c">Responsive Design</span><span class="ptag c">DevTools Chrome</span>
+          <span class="ptag g">Git</span><span class="ptag g">Relation client</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="fz-featured reveal">
+    <div class="fz-top">
+      <div>
+        <div class="fz-label">🔥 Projet phare — développé en autonomie complète</div>
+        <div class="fz-title">FitZone Coaching — Aperçu du projet</div>
+        <div class="fz-sub">HTML5 · CSS3 · JavaScript · PHP · Formspree API · Responsive</div>
+      </div>
+      <a href="https://youssouf94-st.github.io/FIT-ZONE" target="_blank" class="fz-btn">🔥 Ouvrir FitZone</a>
+    </div>
+    <div class="fz-grid">
+      <div class="fz-item"><div class="fz-item-icon">💪</div><div class="fz-item-title">3 programmes complets</div><div class="fz-item-desc">Débutant · Intermédiaire · Avancé. 20+ exercices avec muscles ciblés, technique et erreurs courantes.</div></div>
+      <div class="fz-item"><div class="fz-item-icon">🧮</div><div class="fz-item-title">Calculateur de macros</div><div class="fz-item-desc">Calcul TDEE personnalisé. Résultats en protéines, glucides, lipides — algorithme Mifflin-St Jeor.</div></div>
+      <div class="fz-item"><div class="fz-item-icon">📩</div><div class="fz-item-title">Contact email réel</div><div class="fz-item-desc">Formulaire connecté via Formspree API — les messages arrivent sur un vrai Gmail. Pas de simulation.</div></div>
+      <div class="fz-item"><div class="fz-item-icon">💬</div><div class="fz-item-title">Système de commentaires</div><div class="fz-item-desc">Commentaires avec notation étoiles, sauvegarde JS locale, affichage chronologique.</div></div>
+    </div>
+    <div class="fz-tags">
+      <span class="fz-tag">HTML5 sémantique</span><span class="fz-tag">CSS3 Flexbox+Grid</span>
+      <span class="fz-tag">JavaScript ES6+</span><span class="fz-tag">PHP back-end</span>
+      <span class="fz-tag">Formspree API</span><span class="fz-tag">localStorage JS</span>
+      <span class="fz-tag">Responsive multi-device</span><span class="fz-tag">DevTools Chrome</span>
+    </div>
+  </div>
+</section>
+
+<!-- SITUATIONS PRO -->
+<section id="stages">
+  <div class="eyebrow">Expériences</div>
+  <h2 class="sec-title">Situations <em>professionnelles</em></h2>
+  <p class="sec-sub">Deux situations pro réalisées en BTS SIO SLAM — cycle complet maîtrisé, de l'analyse au déploiement.</p>
+  <div class="stages-wrapper">
+    <div class="stage-card reveal">
+      <div class="stage-num">SITUATION N°1 · 1ère année · 2024–2025</div>
+      <div class="stage-title">Site vitrine FitZone Coaching</div>
+      <div class="stage-company">📍 IRIS Paris · Projet encadré</div>
+      <ul class="stage-missions">
+        <li>Analyse des besoins et rédaction du cahier des charges</li>
+        <li>Maquettage (wireframes) de toutes les pages</li>
+        <li>Développement HTML5/CSS3 responsive avec Flexbox</li>
+        <li>Intégration PHP — formulaire de contact fonctionnel</li>
+        <li>Tests multi-navigateurs · Validation responsive DevTools</li>
+        <li>Déploiement et mise en ligne</li>
+      </ul>
+      <div class="stage-tags"><span class="stag">HTML5</span><span class="stag">CSS3</span><span class="stag">PHP</span><span class="stag">Flexbox</span><span class="stag">Responsive</span></div>
+    </div>
+    <div class="stage-card reveal">
+      <div class="stage-num">SITUATION N°2 · Stage · 2025–2026</div>
+      <div class="stage-title">Refonte visuelle HY Conseil</div>
+      <div class="stage-company">📍 HY Conseil · Cabinet de conseil · Stage</div>
+      <ul class="stage-missions">
+        <li>Audit visuel de la plateforme existante</li>
+        <li>Identification des faiblesses et plan de refonte</li>
+        <li>Sélection et intégration d'un template HTML/CSS pro</li>
+        <li>Personnalisation CSS — charte graphique, typographie, media queries</li>
+        <li>Tests responsives via Chrome DevTools</li>
+        <li>Validation itérative client · Mise en production</li>
+      </ul>
+      <div class="stage-tags"><span class="stag">CSS3 avancé</span><span class="stag">Templates</span><span class="stag">Responsive</span><span class="stag">Git</span><span class="stag">Relation client</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- RÉFÉRENTIEL -->
+<section id="referentiel">
+  <div class="eyebrow cyan">Référentiel BTS SIO SLAM</div>
+  <h2 class="sec-title">Compétences <em class="cyan">mobilisées</em></h2>
+  <p class="sec-sub">Compétences du référentiel BTS SIO SLAM validées lors des situations professionnelles — socle technique opérationnel pour mon alternance.</p>
+  <div class="ref-intro reveal">
+    Actuellement en <b>Bachelor Développement en alternance</b>, ces compétences BTS SIO SLAM constituent ma base technique. Elles sont approfondies et complétées par ma formation actuelle pour répondre aux exigences des postes d'alternant développeur en entreprise.
+  </div>
+  <div class="ref-grid">
+    <div class="ref-card reveal"><span class="ref-code">B1.1</span><div class="ref-text"><strong>Recenser et identifier les ressources numériques</strong>Audit visuel plateforme HY Conseil · Analyse besoins FitZone</div></div>
+    <div class="ref-card reveal"><span class="ref-code">B1.3</span><div class="ref-text"><strong>Développer la présence en ligne</strong>Conception et mise en ligne du site vitrine FitZone</div></div>
+    <div class="ref-card reveal"><span class="ref-code">B1.6</span><div class="ref-text"><strong>Travailler en mode projet</strong>Collaboration avec le commanditaire HY Conseil · Validation itérative</div></div>
+    <div class="ref-card reveal"><span class="ref-code">B2.1</span><div class="ref-text"><strong>Concevoir et développer une solution applicative</strong>Développement complet FitZone · Refonte HY Conseil</div></div>
+    <div class="ref-card reveal"><span class="ref-code">B2.2</span><div class="ref-text"><strong>Réaliser les tests nécessaires à la validation</strong>Tests multi-navigateurs · Responsive via DevTools Chrome</div></div>
+    <div class="ref-card reveal"><span class="ref-code">B2.3</span><div class="ref-text"><strong>Assurer la maintenance corrective ou évolutive</strong>Intervention sur base existante HY Conseil sans altérer les fonctionnalités</div></div>
+    <div class="ref-card reveal"><span class="ref-code">B3.1</span><div class="ref-text"><strong>Tester et déployer une solution</strong>Déploiement FitZone · Mise en production HY Conseil</div></div>
+    <div class="ref-card reveal"><span class="ref-code">B3.2</span><div class="ref-text"><strong>Exploiter les ressources du système d'information</strong>Intégration template pro · Git · Formspree API</div></div>
+  </div>
+</section>
+
+<!-- VEILLE -->
+<section id="veille">
+  <div class="eyebrow pink">Veille technologique</div>
+  <h2 class="sec-title">Mes <em style="color:var(--accent3)">veilles</em></h2>
+  <p class="sec-sub">Deux veilles réalisées en BTS SIO SLAM — curiosité technologique et capacité d'analyse, deux qualités que j'apporte en alternance.</p>
+
+  <div class="veille-block reveal">
+    <div class="veille-header">
+      <span class="vnum">VEILLE 1</span>
+      <div>
+        <div class="vannee">1ère année · 2024–2025 · Domaine informatique</div>
+        <div class="vtitle">Technologies numériques au service de la musculation</div>
+        <div class="vsub">Comment les applications mobiles, l'IA et les capteurs connectés révolutionnent le suivi sportif — et ce que cela m'apprend sur l'architecture de ces solutions.</div>
+      </div>
+    </div>
+    <div class="veille-body">
+      <div>
+        <div class="vsect-title">📱 Applications mobiles de coaching</div>
+        <div class="vcards">
+          <div class="vcard"><div class="vcard-icon">📱</div><div class="vcard-title">MyFitnessPal & Hevy</div><div class="vcard-desc">Applications de suivi permettant de logger chaque séance, suivre la progression des charges et analyser les volumes via dashboards dynamiques construits sur des APIs REST.</div></div>
+          <div class="vcard"><div class="vcard-icon">📊</div><div class="vcard-title">Dashboards de performance</div><div class="vcard-desc">Courbes de progression, records personnels, volume par groupe musculaire — données traitées algorithmiquement côté back-end et rendues lisibles en temps réel.</div></div>
+          <div class="vcard"><div class="vcard-icon">🔔</div><div class="vcard-title">Notifications intelligentes</div><div class="vcard-desc">Rappels, suggestions de récupération et alertes basées sur la charge cumulée — algorithmes de scoring gérés côté serveur.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="vsect-title">🤖 Intelligence artificielle dans le sport</div>
+        <div class="vcards">
+          <div class="vcard"><div class="vcard-icon">🧠</div><div class="vcard-title">Programmes générés par IA</div><div class="vcard-desc">Fitbod et Dr. Muscle utilisent le machine learning pour générer des programmes personnalisés selon le niveau, les muscles ciblés et la récupération.</div></div>
+          <div class="vcard"><div class="vcard-icon">🎯</div><div class="vcard-title">Computer Vision & posture</div><div class="vcard-desc">Analyse de posture via caméra smartphone (Kemtai, FormCheck). Architecture : modèles CNN entraînés sur datasets de gestes sportifs.</div></div>
+          <div class="vcard"><div class="vcard-icon">📈</div><div class="vcard-title">Prédiction de récupération</div><div class="vcard-desc">Algorithmes de prédiction de fatigue basés sur le volume d'entraînement et les données sommeil collectées via capteurs IoT connectés par APIs.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="vsect-title">📚 Sources utilisées</div>
+        <div class="vsources"><span class="vsrc">Fitbod.me</span><span class="vsrc">Dr. Muscle</span><span class="vsrc">Whoop.com</span><span class="vsrc">IEEE Xplore – Sport & IA</span><span class="vsrc">Kemtai.com</span><span class="vsrc">Apple Health API</span></div>
+      </div>
+      <div class="vconclusion"><b>Bilan :</b> Cette veille m'a permis de comprendre comment des solutions informatiques complexes (APIs, machine learning, IoT) sont architecturées pour répondre à un besoin utilisateur concret. C'est cette logique que j'applique dans mes propres projets et que je cherche à approfondir en entreprise.</div>
+    </div>
+  </div>
+
+  <div class="veille-block reveal">
+    <div class="veille-header">
+      <span class="vnum v2">VEILLE 2</span>
+      <div>
+        <div class="vannee">2ème année · 2025–2026 · Domaine nutrition & sport</div>
+        <div class="vtitle">Diététique et nutrition sportive appliquée à la musculation</div>
+        <div class="vsub">Évolution des connaissances en nutrition sportive — compléments validés scientifiquement, macronutriments et stratégies pour la performance.</div>
+      </div>
+    </div>
+    <div class="veille-body">
+      <div>
+        <div class="vsect-title pink">🥗 Macronutriments & performance</div>
+        <div class="vcards">
+          <div class="vcard pink"><div class="vcard-icon">🍗</div><div class="vcard-title">Protéines en musculation</div><div class="vcard-desc">1,6 à 2,2 g/kg/jour pour maximiser la synthèse protéique musculaire. Répartition sur 4 repas plus efficace. Seuil leucine : 2–3 g par repas.</div></div>
+          <div class="vcard pink"><div class="vcard-icon">⚡</div><div class="vcard-title">Glucides & glycogène</div><div class="vcard-desc">Timing glucidique moins crucial que l'apport total journalier. Priorité : reconstitution du glycogène post-effort. 3–7 g/kg selon objectif.</div></div>
+          <div class="vcard pink"><div class="vcard-icon">🫒</div><div class="vcard-title">Lipides & hormones</div><div class="vcard-desc">Rôle clé dans la production de testostérone. Minimum 0,8 g/kg de graisses saines pour maintenir les niveaux hormonaux.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="vsect-title pink">💊 Compléments validés scientifiquement</div>
+        <div class="vcards">
+          <div class="vcard pink"><div class="vcard-icon">🧪</div><div class="vcard-title">Créatine monohydrate</div><div class="vcard-desc">Complément le plus étudié (+1000 études). Améliore force et récupération. 3–5 g/jour en continu. Validé en niveau A par l'ISSN.</div></div>
+          <div class="vcard pink"><div class="vcard-icon">🥛</div><div class="vcard-title">Whey & protéines</div><div class="vcard-desc">Whey post-entraînement (riche en leucine). Caséine avant le sommeil (digestion lente). Compléments validés en niveau A.</div></div>
+          <div class="vcard pink"><div class="vcard-icon">☕</div><div class="vcard-title">Caféine</div><div class="vcard-desc">3–6 mg/kg améliore force, endurance et concentration. À cycliser pour éviter la tolérance. Ergogène légal le plus efficace.</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="vsect-title pink">📚 Sources utilisées</div>
+        <div class="vsources"><span class="vsrc pink">PubMed</span><span class="vsrc pink">ISSN Position Stands</span><span class="vsrc pink">Examine.com</span><span class="vsrc pink">Alan Aragon Research Review</span><span class="vsrc pink">ANSES</span></div>
+      </div>
+      <div class="vconclusion pink"><b>Bilan :</b> Cette veille fait le pont entre mon BTS Diététique et mon projet FitZone — où j'ai intégré un calculateur de macros interactif basé sur ces données scientifiques. La veille nourrit directement la pratique du code.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROFIL -->
+<section id="profil">
+  <div class="eyebrow">À propos</div>
+  <h2 class="sec-title">Mon <em>profil</em></h2>
+  <div class="profil-layout">
+    <div>
+      <div class="id-card reveal">
+        <div class="id-top"><div class="id-avatar">KY</div></div>
+        <div class="id-bottom">
+          <div class="id-name">Kadi Youssouf</div>
+          <div class="id-role">🟢 Alternance 2026 · Bachelor Développement</div>
+          <ul class="id-info">
+            <li><span>🎓</span><span>Bachelor Développement en alternance</span></li>
+            <li><span>🏫</span><span>Ex-BTS SIO SLAM · IRIS Paris (2024–2026)</span></li>
+            <li><span>💼</span><span>Stage : HY Conseil — Refonte web</span></li>
+            <li><span>🟢</span><span>Disponible en alternance · Rentrée 2026</span></li>
+            <li><span>📍</span><span>Lyon / Île-de-France</span></li>
+            <li><span>📧</span><span>youssoufkadi99@gmail.com</span></li>
+          </ul>
+          <a href="https://github.com/youssouf94-st" target="_blank" class="id-github">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+            github.com/youssouf94-st
+          </a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="profil-text reveal">
+        <p>Je suis <b>Kadi Youssouf</b>, étudiant en <b>Bachelor Développement en alternance</b>, issu du BTS SIO option SLAM à l'IRIS Paris. Je recherche activement une <span class="ac">alternance en développement web, fullstack ou logiciel</span> pour la rentrée 2026.</p>
+        <p>Mon parcours est atypique : Bac S → <b>L2 Mathématiques</b> → <b>BTS Diététique</b> → <b>BTS SIO SLAM</b> → <b>Bachelor Développement</b>. Ce parcours pluridisciplinaire forge une approche analytique qui se traduit directement dans ma façon de coder : je <span class="cy">conçois une solution avant de l'implémenter.</span></p>
+        <p>En BTS SIO, j'ai livré deux projets concrets : <b>FitZone</b> (site coaching de A à Z, formulaire email réel, calculateur de macros, programmes interactifs) et la <b>refonte visuelle de HY Conseil</b> en stage, avec validation client réelle et mise en production.</p>
+        <p>En entreprise, j'apporte : capacité à analyser un besoin, concevoir une solution, la développer proprement et la livrer. Un profil curieux, rigoureux, passionné par le développement — et qui cherche vraiment à <b>contribuer et progresser</b>, pas juste à valider un diplôme.</p>
+      </div>
+      <div class="motivation-box reveal">
+        <div class="mb-title">💼 Ce que je cherche en alternance</div>
+        <div class="mb-text">
+          <b>Une équipe dev où contribuer réellement.</b> Je veux travailler sur de vraies features, recevoir des code reviews, apprendre les bonnes pratiques du terrain et progresser vite.<br><br>
+          <b>Ce que j'apporte :</b> un profil analytique issu des maths, la connaissance du cycle complet d'un projet (analyse → dev → tests → déploiement), deux projets livrés, et une vraie motivation pour le développement logiciel.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="fl-logo">Kadi Youssouf</div>
+      <div class="fl-sub">Bachelor Développement en alternance · Alternance développeur web / fullstack · Lyon 2026</div>
+    </div>
+    <div class="fl-links">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#postes">Alternance & postes visés</a></li>
+        <li><a href="#parcours">Parcours</a></li>
+        <li><a href="#competences">Compétences</a></li>
+        <li><a href="#projets">Projets</a></li>
+        <li><a href="#stages">Situations pro</a></li>
+        <li><a href="#veille">Veille technologique</a></li>
+      </ul>
+    </div>
+    <div class="fl-links">
+      <h4>Projets</h4>
+      <ul>
+        <li><a href="https://youssouf94-st.github.io/FIT-ZONE" target="_blank">💪 FitZone — Site coaching</a></li>
+        <li><a href="#stages">🏢 HY Conseil — Refonte</a></li>
+      </ul>
+    </div>
+    <div class="fl-links">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="mailto:youssoufkadi99@gmail.com">📧 youssoufkadi99@gmail.com</a></li>
+        <li><a href="#profil">📍 Lyon / Île-de-France</a></li>
+        <li><a href="https://github.com/youssouf94-st" target="_blank">⌥ github.com/youssouf94-st</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 — <span>Kadi Youssouf</span> · Bachelor Développement en alternance</p>
+    <div class="footer-pill">🟢 Disponible en alternance · 2026</div>
+    <p>HTML5 / CSS3 / <span>JavaScript</span></p>
+  </div>
+</footer>
+
+<script>
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobile-menu');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  mobileMenu.classList.toggle('open');
+});
+function closeMobile() {
+  burger.classList.remove('open');
+  mobileMenu.classList.remove('open');
+}
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 60);
+      obs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.06, rootMargin: '0px 0px -40px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('main-nav');
+  nav.style.boxShadow = window.scrollY > 40 ? '0 4px 30px rgba(0,0,0,.5)' : 'none';
+}, { passive: true });
+
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('.nav-links a');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => { if (window.scrollY >= s.offsetTop - 100) current = s.id; });
+  navLinks.forEach(a => {
+    const active = a.getAttribute('href') === '#' + current;
+    a.style.color = active ? 'var(--text)' : '';
+    a.style.borderBottomColor = active ? 'var(--accent)' : 'transparent';
+  });
+}, { passive: true });
+
+if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  document.querySelectorAll('.reveal').forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+}
+</script>
+</body>
+</html>
